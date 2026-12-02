@@ -1,22 +1,15 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
-import { Home, Search, Bell, User, Calendar } from "lucide-react";
+import { Home as HomeIcon, User, Calendar } from "lucide-react";
+import Home from "./pages/Home";
 import "./App.css";
 
-// Example pages (you can move these into separate files later)
-function HomePage() {
-  return <h1>Home Feed</h1>;
+// Temporary pages until you create separate files for them
+function KalenteriPage() {
+  return <h1>Kalenteri</h1>;
 }
 
-function SearchPage() {
-  return <h1>Search</h1>;
-}
-
-function NotificationsPage() {
-  return <h1>Notifications</h1>;
-}
-
-function ProfilePage() {
-  return <h1>Profile</h1>;
+function ProfiiliPage() {
+  return <h1>Profiili</h1>;
 }
 
 export default function App() {
@@ -26,27 +19,25 @@ export default function App() {
         {/* Main screen area */}
         <main className="page-content">
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/search" element={<SearchPage />} />
-            <Route path="/notifications" element={<NotificationsPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/kalenteri" element={<KalenteriPage />} />
+            <Route path="/profiili" element={<ProfiiliPage />} />
           </Routes>
         </main>
 
         {/* Bottom Navigation Bar */}
         <nav className="bottom-nav">
           <NavLink to="/" className="nav-item">
-            <Home size={24} />
+            <HomeIcon size={24} />
             <span>Koti</span>
           </NavLink>
 
-
-          <NavLink to="/notifications" className="nav-item">
+          <NavLink to="/kalenteri" className="nav-item">
             <Calendar size={24} />
             <span>Kalenteri</span>
           </NavLink>
 
-          <NavLink to="/profile" className="nav-item">
+          <NavLink to="/profiili" className="nav-item">
             <User size={24} />
             <span>Profiili</span>
           </NavLink>
