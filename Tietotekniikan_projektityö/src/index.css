@@ -1,13 +1,35 @@
+/* Koko sovelluksen yhteiset tyylit */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f7f3;
+}
+
+button {
+  font: inherit;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.app {
+  min-height: 100dvh;
+  width: 100%;
+}
+
+/* Alapalkki ja sivun asettelu */
+
 .app-container {
   min-height: 100vh;
   padding-bottom: 70px; /* Prevents content from hiding behind the bar */
-  font-family: sans-serif;
 }
 
 .page-content {

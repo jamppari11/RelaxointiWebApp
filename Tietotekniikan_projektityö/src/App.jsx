@@ -1,7 +1,6 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import { Home as HomeIcon, User, Calendar } from "lucide-react";
 import Home from "./pages/Home";
-import "./App.css";
 
 // Temporary pages until you create separate files for them
 function KalenteriPage() {
