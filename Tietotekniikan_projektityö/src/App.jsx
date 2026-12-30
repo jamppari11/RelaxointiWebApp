@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import { Home as HomeIcon, User, Calendar } from "lucide-react";
 import Home from "./pages/Home";
+import Exercises from "./pages/Exercises";
 
 // Temporary pages until you create separate files for them
 function KalenteriPage() {
@@ -19,6 +20,7 @@ export default function App() {
         <main className="page-content">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/harjoitukset/:categoryId" element={<Exercises />} />
             <Route path="/kalenteri" element={<KalenteriPage />} />
             <Route path="/profiili" element={<ProfiiliPage />} />
           </Routes>

@@ -1,0 +1,38 @@
+/* Harjoituksen valintasivun tyylit.
+   Kortit käyttävät pohjana Home.css:n .category-card-tyyliä. */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #607269;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.back-link:hover {
+  color: #263e35;
+}
+
+.exercise-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exercise-name {
+  font-weight: 600;
+}
+
+.exercise-description {
+  font-size: 15px;
+  color: #607269;
+}
+
+.exercise-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #607269;
+}
