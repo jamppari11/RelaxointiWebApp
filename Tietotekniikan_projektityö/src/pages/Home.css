@@ -1,15 +1,17 @@
 /* Etusivun tyylit */
 
 
+/* Reunus tulee jo .page-content-luokasta (index.css), joten tässä ei omaa paddingia */
 .home {
   max-width: 600px;
   margin: 0 auto;
-  padding: 24px;
   color: #263e35;
 }
 
 .home h1 {
-  font-size: 32px;
+  font-size: 28px;
+  margin-bottom: 4px;
+  overflow-wrap: break-word;
 }
 
 .home p {
@@ -21,8 +23,58 @@
 .home h2 {
   font-size: 20px;
   margin-top: 32px;
+  margin-bottom: 16px;
 }
 
+/* Etusivun kategoriat: kortit allekkain, kuvake vasemmalla */
+.category-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-tile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #dfe6dc;
+  border-radius: 16px;
+  background-color: white;
+  color: #263e35;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.category-tile:active,
+.category-tile:hover {
+  background-color: #e4ece2;
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #f1f4ef;
+  color: #5c7d6b;
+  flex-shrink: 0;
+}
+
+.category-name {
+  flex: 1;
+  min-width: 0; /* sallii tekstin kaventua, ettei nuoli työnny kortin ulkopuolelle */
+  overflow-wrap: break-word;
+}
+
+.category-chevron {
+  color: #607269;
+  flex-shrink: 0;
+}
+
+/* Harjoituslistan kortit (käytetään harjoituksen valintasivulla) */
 .categories {
   display: flex;
   flex-direction: column;
@@ -38,6 +90,8 @@
   color: #263e35;
   font-size: 18px;
   text-align: left;
+  text-decoration: none;
+  box-sizing: border-box;
   cursor: pointer;
 
   display: flex;

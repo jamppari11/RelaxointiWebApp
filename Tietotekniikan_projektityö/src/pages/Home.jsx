@@ -1,7 +1,9 @@
 /* Sovelluksen etusivu.
    Sisältää harjoituskategorioiden valinnan. */
 
+import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { categories } from "../data/exercises";
 import "./Home.css";
 
 function Home() {
@@ -12,21 +14,23 @@ function Home() {
 
       <h2>Valitse itsellesi sopiva harjoitus</h2>
 
-      <div className="categories">
-        <button className="category-card">
-          Hengitysharjoitukset
-          <ChevronRight size={22} aria-hidden="true" />
-        </button>
-
-        <button className="category-card">
-          Keholliset harjoitukset
-          <ChevronRight size={22} aria-hidden="true" />
-        </button>
-
-        <button className="category-card">
-          Mielen palautuminen
-          <ChevronRight size={22} aria-hidden="true" />
-        </button>
+      <div className="category-grid">
+        {categories.map((category) => {
+          const Icon = category.icon;
+          return (
+            <Link
+              key={category.id}
+              to={`/harjoitukset/${category.id}`}
+              className="category-tile"
+            >
+              <span className="category-icon">
+                <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <span className="category-name">{category.name}</span>
+              <ChevronRight className="category-chevron" size={22} aria-hidden="true" />
+            </Link>
+          );
+        })}
       </div>
     </main>
   );
